@@ -1,0 +1,42 @@
+# Site settings
+title: Flóra Takács
+tagline: Neuroscientist
+description: "TBD"
+url: "https://takacsflora.github.io"
+baseurl: ""
+author:
+  name: Flóra Takács
+  email: flora.takacs@crick.ac.uk
+
+# Social links
+social:
+  twitter: ""
+  github: "takacsflora"
+  scholar: ""
+  bluesky: ""
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:month/:day/:title/
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+# Exclude
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md

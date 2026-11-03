@@ -1,0 +1,49 @@
+---
+layout: page
+title: Blog
+permalink: /blog/
+---
+
+<div class="blog-tabs">
+  <button class="tab-btn active" data-filter="all">all</button>
+  <button class="tab-btn" data-filter="writings">writings</button>
+  <button class="tab-btn" data-filter="recipes">recipes</button>
+  <button class="tab-btn" data-filter="misc">misc</button>
+</div>
+
+{% if site.posts.size > 0 %}
+<ul class="post-list" id="post-list">
+  {% for post in site.posts %}
+  <li class="post-list-item" data-category="{{ post.category | downcase | default: 'misc' }}">
+    <span class="post-list-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+    <div>
+      <div class="post-list-title">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </div>
+      {% if post.excerpt %}
+      <p class="post-list-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">Posts coming soon.</p>
+{% endif %}
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const items = document.querySelectorAll('.post-list-item');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      items.forEach(item => {
+        const show = filter === 'all' || item.dataset.category === filter;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
