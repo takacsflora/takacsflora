@@ -235,9 +235,8 @@ hr {
 }
 
 .hero-links a {
-  font-size: 0.85rem;
+  font-size: 1.4rem;
   color: var(--muted);
-  letter-spacing: 0.03em;
   transition: color var(--transition);
 }
 .hero-links a:hover { color: var(--accent); opacity: 1; }
